@@ -1,0 +1,1171 @@
+<!DOCTYPE html>
+<html>
+  <head>
+
+    <base target="_top">
+
+    <style>
+     html{
+      height:100%;
+
+     }
+
+      html{
+      
+    background: linear-gradient(325deg, #000000, transparent 70%), conic-gradient(#041584 90deg, #003ec1 90deg 180deg, #041584 180deg 270deg, #003ec1 270deg);
+    background-size: 100% 100%,80px 80px;
+    font-family: sans-serif;
+    margin: 0;
+    transition: all 1s ease-out;
+    display: flex;
+    flex-flow: column;
+    z-index: -100;
+animation:glide 60s infinite linear;
+      }  
+      @keyframes glide{
+        0%{
+background-position: 50% 50% ;
+
+        }
+        100%{
+background-position: 50% 50%,calc(400px + 50%) calc(400px + 50%);
+
+        }
+      }
+      body{
+
+    font-family: sans-serif;
+    margin: 0;
+    display: flex;
+    flex-flow: column;
+    z-index:-100;
+    align-items: center;
+
+      }
+
+  .textbox {
+    display: inline-block;
+    font-size: 18px;
+    padding: 5px;
+    height: 35px;
+    backdrop-filter: blur(10px);
+    width: 450px;
+    outline: none;
+    color: white;
+    background: #00000000;
+    transition: all .5s;
+    border: none;
+}
+.textbox.wrong {
+  background: #ff00001f;
+}
+
+#input{
+  border: 1px ridge white;
+  border-radius: 5px;
+
+}
+#namesearch{
+  border: 1px ridge white;
+margin-bottom:10px;
+border-radius:5px;
+}
+#custbox{
+    position: absolute;
+    color: white;
+    left: 6px;
+    top: 23px;
+    transform: translateY(-50%);
+    display: inline;
+    font-size: 18px;
+    opacity: .75;
+    transition: all .3s;
+}
+
+
+.textbox:focus {
+  filter: brightness(1.2);
+}
+::placeholder {
+  color: white;
+  opacity: .5;
+}
+input:disabled {
+background: #000000;
+opacity:.5;
+
+}
+button:disabled {
+background: #00000080;
+opacity:.5;
+cursor: pointer;
+}
+#additem:disabled {
+opacity:.5;
+}
+
+#names {
+    visibility: hidden;
+    display: block;
+    padding: 0 5px 0 5px;
+    opacity: 1 !important;
+    border: 1px ridge white;
+    border-top: none;
+    width: 450px;
+    max-height: 0;
+    backdrop-filter: blur(10px) brightness(0.75);
+    overflow-y: auto;
+    transition: all .3s;
+    position: absolute;
+    top: 50px;
+    border-radius: 0 0 10px 10px;
+}
+
+.options, .options2 {
+    color: white;
+    padding: 4px;
+    margin-bottom: 1px;
+    font-size: 17px;
+    cursor: auto !important;
+    display: flex;
+    position: relative;
+    border-bottom: 1px solid rgba(255,255,255,.5);
+    transition: all .3s;
+    overflow: hidden;
+    background: #0003276b;
+    justify-content: space-between;
+    align-items: center;
+}
+.options.wrong,.options2.wrong {
+background-color:rgba(255,0,0,.3) !important;
+}
+.options:nth-child(even of :not(.hide)), .options2:nth-child(even of :not(.hide)){
+background-color: #001c935f;}
+option{
+  display:inline;
+}
+.options:hover, .options2:hover{
+      background: #0035ff54 !important;
+}
+.options2::after{
+    width: 100%;
+    height: 0;
+    content: "";
+    background: white;
+    position: absolute;
+    pointer-events:none;
+}
+
+.options2:has(.optionscont:hover)::after{
+    width: 100%;
+    height: 3px;
+    content: "";
+    background: white;
+    position: absolute;
+}
+.searchcont{
+  display:inline-flex;
+  flex-direction:column;
+  position: relative;
+  width: max-content;
+  pointer-events:none;
+  z-index:1;
+}
+
+button{
+    border: 1px solid #ffffff;
+    background: #00000040;
+    backdrop-filter: blur(10px);
+    font-size: 18px;
+    color: white;
+    padding: 10px;
+    margin-top: 20px;
+    border-radius: 10px;
+    display: inline;
+    transition: all .2s;
+    width: 100%;
+    z-index: -1;
+    border-radius: 5px;
+    margin-bottom: 10px;
+
+}
+button:hover,.active{
+filter:brightness(1.4);
+cursor:pointer;
+}
+.hide{
+  height:0;
+  opacity:0;
+  font-size:0;
+  margin:0;
+  padding:0;
+  border-bottom:0px solid rgba(255,255,255,0);
+}
+.changer{
+  margin-bottom: 10px;
+  color:white;
+  font-size:22px;
+  font-weight: bold;
+}
+.text{
+  color:white;
+  font-size:22px;
+  padding:10px;
+}
+
+
+#custbox.wrong{
+color:red;
+opacity:1;
+  background: red; 
+
+}
+.container{
+    margin:20px;
+}
+#userwants{
+  background:radial-gradient(circle at top left, rgb(0 78 240 / 47%) 0%, transparent 50%), radial-gradient(circle at bottom right, rgb(10 71 135) 0%, transparent 60%), linear-gradient(26deg, #0000009c 60%, transparent);
+  border: 2px solid white;
+  border-radius: 5px;
+  }
+
+.normalop{
+  color:white;
+
+}
+.wrong{
+  color:red;
+   
+}
+
+#searchbaritem{
+  position:relative;
+}
+.boxitem{
+  padding:10px;
+  display:inline-block;
+  margin:3px;
+  transition: all .5s;
+  backdrop-filter: blur(8px);
+  border-radius: 5px;
+}
+
+#userinfo{
+  background:radial-gradient(circle at top left, rgb(0 42 102 / 50%) 0%, transparent 50%), radial-gradient(circle at bottom left, rgb(0 173 250 / 30%) 0%, transparent 60%), linear-gradient(76deg, #0000009c 0%, transparent 80%);
+  border: 2px solid white;
+  width:0;
+  opacity:0;
+  overflow:hidden;
+  transform: scale(1)
+}
+#employee{
+    display: block;
+    width: 400px;
+    margin: 0;
+    margin-inline: auto;
+    padding: 0;
+}
+#fullbox{
+  display:flex;
+  flex:1 0 auto;
+}
+ #userinfobox{
+    padding: 5px;
+    background: #00000080;
+    transition: all .3s;
+    text-align: center;
+    border-top: 2px solid #ffffff36;
+}
+#usernametext{
+    padding: 10px;
+    background: #0000006e;
+    border-radius: 5px 5px 5px 5px;
+    text-align: center;
+    backdrop-filter: blur(10px);
+    border: 2px solid #ffffffc2;
+}
+.secretinput{
+    outline: none;
+    border: 1px solid #ffda0094;
+    padding: 5px;
+    background: #b278032b;
+    height: 25px;
+    padding-left: 20px;
+    color: transparent;
+    border-radius: 5px;
+    width: 120px;
+    font-size: 18px;
+    user-select: none;
+}
+.secretinputdisplay{
+    background: transparent;
+    outline: none;
+    border: none;
+    padding: 10px;
+    color: #f5fd03;
+    height: 18px;
+    border-radius: 10px;
+    width: 60px;
+    position: relative;
+    right: 150px;
+    font-size: 18px;
+    padding-left: 25px;
+    pointer-events: none;
+}
+#transfermoney::before{
+    content: "$";
+    position: absolute;
+    top: 4px;
+    left: 6px;
+    font-size: 18px;
+}
+#checkoutitems{
+      backdrop-filter: blur(10px);
+    border: 1px solid white;
+    max-height: 220px;
+    overflow: scroll;
+    border-radius: 5px;
+}
+#moneyinput::placeholder{
+  color:#f5fd03;
+  
+}
+.numbint{
+    background: transparent;
+    outline: none;
+    border: none;
+    padding: 7px;
+    color: white;
+    border-radius: 10px;
+    width: 45px;
+    font-size: 22px;
+    box-shadow: inset -2px -2px 10px rgba(0,0,0,.6);
+    margin: 0 10px 0 10px
+}
+.secretinput::-webkit-outer-spin-button,
+.secretinput::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+.inuse{
+
+}
+#header{
+    width: 100%;
+    backdrop-filter: blur(20px) brightness(0.6);
+    position: static;
+    margin-bottom: 50px;
+    height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-bottom: 2px solid white;
+    z-index:10
+    }
+.specialbutton{
+    border: none;
+    background: #e9b900;
+    font-size: 18px;
+    color: #002baf;
+    margin-top: 0;
+    padding: 10px;
+    float: right;
+    border-radius: 10px;
+    display: inline-block;
+    transition: all .2s;
+    box-shadow: inset -3px -6px 10px #894800, 0 0  3px 0px #ffffff6b;
+    border-radius: 5px;
+    width: auto;
+    font-weight: bold;
+    }
+.logout{
+    border: none;
+    background: #0064e9;
+    font-size: 18px;
+    color: #ffcf00;
+    margin-top: 15px;
+    margin-inline: auto;
+    padding: 10px;
+    border-radius: 10px;
+    display: block;
+    transition: all .2s;
+    box-shadow: inset -3px -6px 10px #001b89, 0 0 3px 0px #ffffff6b;
+    border-radius: 5px;
+    width: auto;
+    font-weight: bold;
+
+    }
+    .secretinput:focus{
+    border: 1px solid #ffff00;
+    }.specialbutton:disabled {
+    opacity: .5;
+    background: #e9b900;
+}
+.yn{
+     position: fixed;
+    z-index: 9;
+    backdrop-filter: blur(0px) brightness(1);
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    transform: scale(0);
+    transition: mask .3s, transform .6s, backdrop-filter .3s;
+    transiton-timing: cubic-bezier(.48,.62,0,1.04);
+    mask-image: radial-gradient(red 80%,transparent);
+    mask-size: 1% 1%;
+    mask-repeat: no-repeat;
+    mask-position: 50% 50%;
+    }
+.conf{
+  display: inline-block;
+  width:100px;
+  margin: 10px;
+}
+.confbox{
+    top: 50%;
+    text-align: center;
+    left: 50%;
+    transform: translate(-50%,-50%);
+    position: absolute;
+}
+.signin{
+    top: 50%;
+    left: 50%;
+    width: 100%;
+    height: 100%;
+    transform: translate(-50%,-50%);
+    position: fixed;
+    z-index: 9;
+}
+.specialbutton.load {
+    filter: grayscale(1);
+}
+#confokay{
+      background: #0064ff;
+    box-shadow: inset -3px -6px 10px #002589, 0 0 3px 0px #ffffff6b;
+}
+.conftext{
+  color:white;
+  font-size: 20px;
+}
+#signins{
+    font-size: 35px;
+    box-shadow: 0px 0px 10px 0px #ffffff4d;
+    border-radius: 5px;
+    text-align: center;
+    letter-spacing:10px;
+}
+@keyframes flip {
+  0%   {transform: scale(0);}
+  100%   {transform: scale(1);}
+}
+.flip{
+  animation: flip .5s ease;
+
+}
+@keyframes bounceY {
+  0%   {left:100px}
+  100%   {left:calc(100vw - 100px)}
+}
+@keyframes bounceX {
+  0%   {top:100px}
+  100%   {top:calc(100vh - 100px)}
+}
+.bouncer{
+  animation: bounceX 26.2s linear infinite alternate, bounceY 30.7s linear infinite alternate;
+      width: 200px;
+    height: auto;
+    position: fixed;
+    z-index: 10;
+    transform: translate(-50%, -50%);
+    box-sizing: border-box;
+
+  
+}
+#screensaverback{
+  width: 100%;
+    height: 100%;
+    background: linear-gradient(26deg, #000000, transparent 150%), conic-gradient(#000a49 90deg, #00196e 90deg 180deg, #000a49 180deg 270deg, #00196e 270deg);
+    position: absolute; background-size: 100% 100%,100px 100px;
+    z-index: 100;
+  transition: all 1s;
+  mask-size:0% 0%;
+  opacity:0;
+  pointer-events:none;
+  mask-position: 50% 50%;
+  mask-image: radial-gradient(red 50%, transparent 60%);
+  mask-repeat: no-repeat;
+
+}
+
+.stockval{
+  color:#a4932e;
+  position:absolute;
+left: 360px;
+  font-size:15px;
+  
+}
+.stockicon{
+  color:#a4932e;
+  position:absolute;
+  left: 335px;
+  top:0;
+  width:25px;
+  
+}
+.quickitem {
+    font-size: 15px;
+    margin: 5px;
+    border: .5px dotted #ffffff;
+    box-shadow: inset 0 0 9px #ffb800;
+    background: #ffffff14;
+    border-radius: 0 0 10px 10px;
+}
+#quickitemdiv {
+  display: flex;
+  position: relative;
+  z-index: 10000; 
+  transition: all .3s;
+}
+    </style>
+  </head>
+  <body><div id='screensaverback' >
+
+<img src="https://lh3.googleusercontent.com/d/11Jyp6Q0_yhV-TFlQsKm95CEBPLd8MG5V" class="bouncer" border="0" style="animation-delay:0s; mix-blend-mode: color-dodge;">
+<img src="https://lh3.googleusercontent.com/d/1kGOet7d1-SHmyX0sM_dGU0hyfj8_bbmu" class="bouncer" border="0" style="animation-delay:-134.6s; mix-blend-mode: screen">
+<img src="https://lh3.googleusercontent.com/d/11Jyp6Q0_yhV-TFlQsKm95CEBPLd8MG5V" class="bouncer" border="0" style="animation-delay:-110s; mix-blend-mode: screen;">
+</div>
+<span id="header">
+      <img src="https://lh3.googleusercontent.com/d/1kGOet7d1-SHmyX0sM_dGU0hyfj8_bbmu" height="70px" style="margin-right:-20px;box-shadow:inset 0 -1px white" border="0"> <img src="https://lh3.googleusercontent.com/d/1tgbrDeVc_58dg1KljRSO63Y6NR_nU9bL" border="0" height="100px"></span>
+<span style="color: #00247a;font-weight: bold;position: absolute;bottom: 0;right: 0;margin: 10px;font-size: 16px;">Version 2.10 Developed by Owais Oumera</span>
+<span style="color: #ffeeb95c;font-weight: bold;position: absolute;bottom: 0;left: 0;backdrop-filter: blur(10px);margin: 0;background: #a07f002e;border-radius: 0 10px 0 0;padding: 10px;text-shadow: 0 0 10px;font-size: 40px;" id="clock">4:24</span>
+      <div id='contentbox' class="boxbox">
+      <div>
+
+    <script>
+      function refreshTime() {
+        var dateString = new Date();
+        document.getElementById("clock").innerHTML = ((dateString.getHours()+11)%12+1).toString().padStart(2, '0')+":"+dateString.getMinutes().toString().padStart(2, '0')//+":"+dateString.getSeconds().toString().padStart(2, '0');
+      }
+      refreshTime()
+
+      setInterval(refreshTime, 1000);
+      function signins(){
+        document.getElementById('signins').disabled = true
+        document.getElementById('signinsubmit').classList.add('load')
+        try{
+        google.script.run.withSuccessHandler(run).sign(document.getElementById('signins').value);}
+        catch{
+
+        }
+
+      }
+      let cashierinfo;
+      function entertosign(e,event){
+        if (event.key === 'Enter') {signins();}
+      }
+      document.getElementById('contentbox').innerHTML =`<div class="signin" id="signin"><div class="confbox">
+                <input type="password" class="textbox" id="signins" onkeyup="entertosign(this,event);" autocomplete="off" >  <span class="specialbutton" id='signinsubmit' onclick='signins();' style="margin-left: 10px;">Sign in</span></div>  </div>`
+
+      function run(cashier){
+                cashiertime = new Date()
+        let shift;
+        if (cashiertime.getHours()<12){shift = 'Morning'}
+        else if (cashiertime.getHours()<14){shift = 'Recess'}
+        else {shift = 'Clubs'}
+        
+        cashierinfo = cashier
+        if (cashier =="error"){
+                    
+        document.getElementById('contentbox').innerHTML =`<div class="signin" id="signin"><div class="confbox">
+                <input type="password" class="textbox" id="signins" onkeyup="entertosign(this,event);" autocomplete="off" >  <span class="specialbutton" id='signinsubmit' onclick='signins();' style="margin-left: 10px;">Sign in</span></div>  </div>`
+                        document.getElementById('signins').disabled = false
+        document.getElementById('signinsubmit').classList.remove('load')
+        }else{
+          time = new Date()
+          
+          document.documentElement.style.backgroundSize = "100% 100%,100px 100px";
+      document.getElementById('contentbox').innerHTML =`
+            <div id="employee" class="boxitem">
+        <div id="usernametext">
+                <span class="changer">Cashier - ${cashier[0]}</span><br>
+                <span class="changer" style="color:#03c7fd; font-weight:normal;font-size:15px"> Level: ${cashier[1]}</span> 
+                <span class="text" style="font-size:15px">Login time: ${((time.getHours()+11)%12+1).toString()}:${time.getMinutes().toString().padStart(2, '0')}:${time.getSeconds().toString().padStart(2, '0')}</span> 
+              <span class="changer" style="color: #ffe900;font-weight:normal;font-size:15px">${shift} shift</span></div>
+        </div>
+
+      <div id="fullbox">
+        <div id="userwants" class="boxitem">
+            <div class="container" >
+              <p class="changer">Customer name</p>
+              <div id="searchbaritem">
+                <input class="textbox" id="namesearch" autocomplete="off" placeholder="Loading..." disabled>
+                              <span id="custbox"></span>
+                <?xml version="1.0" encoding="iso-8859-1"?>
+<svg fill="#ffffff80" height="25px" width="25px" version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 489.533 489.533" xml:space="preserve" style="position: absolute;bottom: 80px; right: 0;" onclick="reload();">
+<g>
+	<path d="M268.175,488.161c98.2-11,176.9-89.5,188.1-187.7c14.7-128.4-85.1-237.7-210.2-239.1v-57.6c0-3.2-4-4.9-6.7-2.9
+		l-118.6,87.1c-2,1.5-2,4.4,0,5.9l118.6,87.1c2.7,2,6.7,0.2,6.7-2.9v-57.5c87.9,1.4,158.3,76.2,152.3,165.6
+		c-5.1,76.9-67.8,139.3-144.7,144.2c-81.5,5.2-150.8-53-163.2-130c-2.3-14.3-14.8-24.7-29.2-24.7c-17.9,0-31.9,15.9-29.1,33.6
+		C49.575,418.961,150.875,501.261,268.175,488.161z"/>
+</g>
+</svg>
+              </div>
+            </div>
+            <div class='container'>
+              <p class="changer">Item search</p>
+              <div class="searchcont" id="searchcont">
+                <input type="text" name="item" list="" class="textbox" id="input" autocomplete="off" placeholder="Loading..." disabled >
+                <div id="names">
+                </div>
+           
+          </div>
+               <div id = "quickitemdiv" >
+                <button onclick="add('Fruit Snacks');" class="quickitem" disabled >Fruit snacks</button>
+                <button onclick="add('Popcorners');" class="quickitem"  disabled>Popcorners</button>
+                <button onclick="add('Chewy Bar');" class="quickitem" disabled >Chewy bar</button>
+                </div>
+                <button id="additem" onclick="add('nothing');" disabled>Add item to cart</button>
+              </div>
+          <div class='container' style="position: relative; border-top: 2px solid white;">
+              <p class="changer" style='margin-bottom:15px'>Add funds</p>
+              <label class="changer" for='moneyinput' style="color:#f5fd03; font-weight:normal;position:relative;" id="transfermoney"><input type="number" maxlength="99" max="10"  name="moneyinput" id="moneyinput" placeholder="Enter amount" class="secretinput" oninput="restrictmoney(this,event);" disabled><span class="secretinputdisplay" id='secretinputdisplay'></span></label><button id='addmoney' class='specialbutton' onclick="adddamoney();" disabled>Add amount</button>
+              
+
+          </div>
+        </div>
+        <div id="userinfo" class="boxitem">
+
+        </div>
+
+      </div>
+      <button id="logout" class="logout" onclick="logoutuser();">Sign out</button>   
+      <div class="yn" id="yn" style="transform: scale(0); mask-size: 1% 1%; backdrop-filter: blur(0px) brightness(1);">
+        <div class="confbox">
+          <p class="conftext">Transfer <span style="color:#ffca00; font-weight:bold;" id="confmoney">0.09</span>?</p>
+          <button class="conf" style="background: transparent;" onclick="exitconf();">Cancel</button> <button class="conf" id="confokay" onclick="transmoney();exitconf();">Ok</button>
+        </div>
+      </div>`
+         input2 = document.getElementById('namesearch');
+        input = document.getElementById('input');
+       datalist = document.getElementById('names');
+       options = datalist.children;
+      google.script.run.withSuccessHandler(usersload).usersAndNames();
+      }}
+      let screensaver;
+      let logoutafter;
+
+document.addEventListener('mousemove', () => {
+  clearTimeout(screensaver);
+  document.getElementById('screensaverback').style.maskSize = '0% 0%'
+  document.getElementById('screensaverback').style.opacity = '0'
+
+  screensaver = setTimeout(() => {
+      document.getElementById('screensaverback').style.maskSize = '200vw 200vw'
+  document.getElementById('screensaverback').style.opacity = '1'
+  }, 90000);
+  clearTimeout(logoutafter);
+  logoutafter = setTimeout(() => {
+    let signins = document.getElementById('signins')
+    if (!signins){
+    logoutuser()}
+  }, 1800000);
+});
+      let cashiertime;
+      let currentpurch = 0
+      let totalcost = 0.0;
+      let customernumb = 0;
+      let inventory;
+      let users;
+      let valuething;
+      let keys;
+      let input2;
+      let input;
+      let datalist;
+      let options;
+      let negativemon = false;
+
+      function logoutuser(){              
+        document.documentElement.style.backgroundSize = "100% 100%,80px 80px";
+        let time = new Date();
+        let shift;
+        if (cashiertime.getHours()<12){shift = 'Morning'}
+        else if (cashiertime.getHours()<14){shift = 'Recess'}
+        else {shift = 'Clubs'}
+        
+        let elaps = new Date(time.getTime()-cashiertime.getTime()+18000000)
+        let dayofweek =['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][time.getDay()]
+
+        document.getElementById('contentbox').innerHTML =`       <div class="signin" id="signin"><div class="confbox">
+                <input type="password" class="textbox" id="signins" autocomplete="off" >  <span class="specialbutton" id='signinsubmit' onclick='signins();' style="margin-left: 10px;">Sign in</span></div>  </div>`
+                        document.getElementById('signins').disabled = false
+        document.getElementById('signinsubmit').classList.remove('load')
+        let logoutshift = JSON.parse(`{"timestart" : "${cashiertime.getHours()}:${cashiertime.getMinutes()}:${cashiertime.getSeconds()}", "timeend" : "${time.getHours()}:${time.getMinutes()}:${time.getSeconds()}","date" : "${(new Date).toISOString().slice(0, 10)}","name":"${cashierinfo[0]}","shift" : "${shift}" ,"customers" : "${customernumb}" , "day" : "${dayofweek}", "elaps" : "${elaps.getHours()}:${elaps.getMinutes()}:${elaps.getSeconds()}"}`)
+                customernumb = 0
+
+        google.script.run.logshift(logoutshift);
+      }
+      function restrictamount(e, event){
+        e.value = e.value.replace("e", "").replace(".", "").replace("-", "").replace("E", "")
+        if(e.value>10){
+          e.value=10
+        }
+ 
+      }
+      function restrictmoney(e, event){
+        //Checks for invalid numeric inputs
+        if (e.value=='' && event.data == '-'){
+          negativemon = true
+          e.placeholder = ''
+        }else if(e.value==''){
+          negativemon = false
+          e.placeholder = 'Enter amount'
+        }
+
+        e.value = e.value.replace("e", "").replace(".", "").replace("-", "").replace("E", "")
+
+        //Resets position on cursor
+        e.focus();
+        let val = e.value; 
+        e.value = ''; 
+        e.value = val;
+
+        let spanner = e.nextSibling
+        //Cases for different # of numbers to money. Ex: 99 -> 00.99
+        if (e.value.toString().length>3){
+           e.value = e.value.toString().substring(0,4);
+        }
+        if (e.value.toString().length>0){
+           spanner.innerHTML = '0.0'+(e.value);
+           document.getElementById('addmoney').disabled = false;
+
+        }else{
+          spanner.innerHTML = '';
+           document.getElementById('addmoney').disabled = true;
+        }
+        if (e.value.toString().length>1){
+           spanner.innerHTML = '0.'+(e.value);
+        }
+        if (e.value.toString().length>2){
+           spanner.innerHTML = (e.value.toString().substring(0,1))+'.'+(e.value.toString().substring(1,3));
+        }
+        if (e.value.toString().length>3){
+           spanner.innerHTML = (e.value.toString().substring(0,2))+'.'+(e.value.toString().substring(2,4));
+        }
+        if (e.value == 0 && e.value !== ''){
+          spanner.innerHTML = '0.00';
+          e.value = 0
+        }
+        if (negativemon){
+          spanner.innerHTML = '-'+spanner.innerHTML
+        }
+        if ((parseFloat(users[valuething].money) + parseFloat(spanner.innerHTML) < 0)||(parseFloat(spanner.innerHTML) == '')||(isNaN(parseFloat(spanner.innerHTML)))){
+            document.getElementById('addmoney').disabled = true
+        }else{
+            document.getElementById('addmoney').disabled = false
+        }
+      }
+      function reloadfunc(){
+          document.getElementById('addmoney').disabled =true;
+        document.getElementById('additem').disabled =true;
+          document.getElementById('quickitemdiv').disabled = true;
+        document.getElementById('moneyinput').disabled =true;
+        document.getElementById('input').disabled =true;
+        document.getElementById('namesearch').disabled =true;
+        currentpurch = 0
+        totalcost = 0.0;
+        negativemon = false
+        userinfo.innerHTML=''
+        userinfo.style=''
+        document.getElementById('input').value =''
+        document.getElementById('custbox').innerText =''
+        document.getElementById('namesearch').value =''
+        document.getElementById('input').value ='';
+        document.getElementById('moneyinput').value =''
+        document.getElementById('secretinputdisplay').innerText =''
+        //document.getElementById('names').innerHTML ='';
+
+        document.getElementById('namesearch').placeholder ='Loading...'
+        document.getElementById('input').placeholder ='Loading...'
+        document.getElementById('moneyinput').placeholder ='Enter amount'
+        document.getElementById('additem').classList.remove('wrong');
+        document.getElementById('searchcont').style.pointerEvents ='none';
+
+      }
+
+      function reloadfinish(){
+        input.placeholder = 'Enter item name';
+        input2.disabled = false;
+        input2.placeholder = 'Enter customer name';
+
+        input2.addEventListener("keydown", function(event) {
+        input2.value = title(input2.value)
+        let valuething = keys.filter(a => a.toLowerCase().substring(0,input2.value.toLowerCase().length).includes(input2.value.toLowerCase()))[0] 
+          if( event.key === 'Tab' ) {
+            if (input.disabled == false && input2.value != ''){
+            input2.value = valuething;
+  
+            document.getElementById('custbox').innerHTML = ''}
+          }
+        })
+        input.addEventListener("focus", function(event) {
+          datalist.style.maxHeight = "400px";
+          datalist.style.visibility = 'visible';
+          document.getElementById("searchcont").style.pointerEvents = 'auto';
+          document.getElementById("searchcont").style.opacity = '1';
+            document.getElementById("quickitemdiv").style.zIndex = 0;
+            document.getElementById("quickitemdiv").style.opacity = 0;
+            document.getElementById("quickitemdiv").style.transform = "translateY(400px)";
+        })
+        input.addEventListener("input", function(event) {
+          datalist.style.maxHeight = "400px";
+          datalist.style.visibility = 'visible';
+          document.getElementById("searchcont").style.pointerEvents = 'auto';
+          document.getElementById("searchcont").style.opacity = '1';
+        })
+
+        document.addEventListener("click", function(event) {
+          if (event.target !== input) {
+          datalist.style.maxHeight = "0";
+            datalist.style.visibility = 'hidden';
+            document.getElementById("quickitemdiv").style.zIndex = 10000;
+            document.getElementById("quickitemdiv").style.opacity = 1;
+            document.getElementById("quickitemdiv").style.transform = "translateY(0px)";
+
+
+          } else{
+            datalist.style.maxHeight = "400px";
+            datalist.style.visibility = 'visible';
+            document.getElementById("quickitemdiv").style.zIndex = 0;
+            document.getElementById("quickitemdiv").style.opacity = 0;
+            document.getElementById("quickitemdiv").style.transform = "translateY(400px)";
+
+            document.getElementById('searchcont').style.pointerEvents ='auto';
+
+          }
+        })
+        input.addEventListener("input", (event) => {
+            itemsearch()
+        });
+
+      
+        input2.addEventListener("input", function(event) {
+              keyupdatesearch();
+        })
+            itemsearch()
+      }
+
+      function quickreload(){
+        reloadfunc();
+        setTimeout(() => {
+        reloadfinish();
+      }, 50);
+
+      }
+      function reload(){
+        document.getElementById('names').innerHTML ='';
+        reloadfunc();
+        google.script.run.withSuccessHandler(usersload).usersAndNames();
+      }
+
+      function checkout(){
+        let purchases = document.getElementById('checkoutitems').children //purchases is now a list of individual items
+        let checkoutlist = []
+        for (let i = 0; i < purchases.length; i++) { //repeats once for each item being purchased
+          console.log(purchases[i].firstElementChild.nextSibling.lastElementChild.value)
+          checkoutlist.push({'item':purchases[i].firstElementChild.firstElementChild.innerText,'amount':purchases[i].firstElementChild.nextSibling.lastElementChild.value,'cost':purchases[i].lastElementChild.getAttribute('data-cost')*purchases[i].firstElementChild.nextSibling.lastElementChild.value,'cashier':cashierinfo[0],'name':valuething,'date':(new Date).toISOString().slice(0, 10),'time':`${time.getHours()}:${time.getMinutes()}:${time.getSeconds()}`})
+          users[valuething]["money"] -= purchases[i].lastElementChild.getAttribute('data-cost')*purchases[i].firstElementChild.nextSibling.lastElementChild.value;
+        }
+
+        console.log(users)
+
+        console.log(checkoutlist)
+        customernumb +=1;
+        google.script.run.write(checkoutlist);
+        //google.script.run.recipt(users[valuething],checkoutlist);
+
+        //google.script.run.withSuccessHandler(function (val){console.log(val)}).write(checkoutlist);
+                document.getElementById('addmoney').disabled =true;
+        document.getElementById('additem').disabled =true;
+
+        document.getElementById('moneyinput').disabled =true;
+        document.getElementById('input').disabled =true;
+        document.getElementById('namesearch').disabled =true;
+        document.getElementById('checkoutbutton').disabled =true;
+
+      google.script.run.addmoney(valuething,-totalcost);
+        // google.script.run.withSuccessHandler(reload).addmoney(valuething,-totalcost);
+
+      quickreload();
+      }
+
+      function removeme(e){
+          e.parentElement.remove();
+          calccost()
+      }
+
+      function calccost(){
+        let purchases = document.getElementById('checkoutitems').children //purchases now contains all items in cart
+        totalcost = 0.0;
+        let cartlen = 0
+        for (let i = 0; i < purchases.length; i++) { //loop adds cost of every item to total
+          cartlen+=1;
+          totalcost += Number(purchases[i].lastElementChild.getAttribute('data-cost'))*(purchases[i].firstElementChild.nextSibling.lastElementChild.value) //item price
+        }
+        if (users[valuething].money<totalcost){ //disables checkout if customer does not have enough money
+          document.getElementById('checkoutbutton').classList.add('wrong')
+          document.getElementById('checkoutbutton').disabled = true
+        }else{ //enables checkout if customer has enough money
+          document.getElementById('checkoutbutton').classList.remove('wrong')
+          document.getElementById('checkoutbutton').disabled = false
+        }
+        if (cartlen==0){ //disables checkout if nothing in cart
+          document.getElementById('checkoutbutton').disabled = true
+        }
+        document.getElementById('checkoutbutton').innerText = 'Checkout - Total: $'+ totalcost.toFixed(2); //sets text inside checkout button
+        checkfunds();
+        }
+
+      function add(query){
+        
+        var optionsadd = document.createElement('div');
+        document.getElementById('checkoutbutton').disabled = false;
+        let searchchoices = document.querySelectorAll("#names > :not(.hide)")
+          console.log(searchchoices);
+
+        if (query != "nothing"){
+          searchchoices = document.querySelectorAll(`#names > [data-value='${query}']`);
+          console.log(searchchoices);
+          // console.log(document.getElementById("names").querySelectorAll(`[data-value="${query}"]`)[0].firstElementChild.innerHTML);
+          // optionsadd.innerHTML = document.getElementById("names").querySelectorAll(`[data-value="${query}"]`)[0].firstElementChild.innerHTML;
+          // let choiceitem = document.getElementById("names").querySelectorAll(`[data-value="${query}"]`)[0].firstElementChild.innerHTML;
+        }
+        console.log(searchchoices[Math.max(0, Array.from(searchchoices).map(function(e) { return e.firstElementChild.firstElementChild.innerHTML; }).indexOf(input.value))]);
+        optionsadd.innerHTML = searchchoices[Math.max(0, Array.from(searchchoices).map(function(e) { return e.firstElementChild.firstElementChild.innerHTML; }).indexOf(input.value))].outerHTML.replace("hide", "");
+        console.log(optionsadd.innerHTML);
+
+        let choiceitem = searchchoices[Math.max(0, Array.from(searchchoices).map(function(e) { return e.firstElementChild.firstElementChild.innerHTML; }).indexOf(input.value))].outerHTML.replace("hide", "");
+        optionscopy = optionsadd.firstChild.cloneNode(true)
+        choiceitem = document.createDocumentFragment().appendChild(optionscopy).getAttribute("data-value")
+
+        if(Array.from(document.getElementById("checkoutitems").querySelectorAll('.options2 > :first-child > :first-child')).map(item => item.innerText).indexOf(choiceitem)===-1){
+        optionsadd.firstElementChild.classList.remove("options");
+        optionsadd.firstElementChild.classList.add("options2");
+        optionsadd.firstElementChild.style=''
+        optionsadd.firstElementChild.firstElementChild.insertAdjacentHTML('afterend',`<span style="margin: 0 10px 0 10px">Amount: <input class="normalop numbint" value="1" type="number" oninput="restrictamount(this,event);" onblur="if(this.value==''){this.value = 1;}" max="10" min="1"></span>`)
+        optionsadd.firstElementChild.firstElementChild.firstElementChild.nextSibling.remove()
+        optionsadd.firstElementChild.classList.remove('wrong')
+
+        optionsadd.firstElementChild.firstElementChild.setAttribute('onclick', "removeme(this);");
+        optionsadd.firstElementChild.firstElementChild.nextSibling.lastElementChild.id = "purch"+currentpurch
+        optionsadd.firstElementChild.setAttribute('onclick', "");
+       
+        if(optionsadd.firstElementChild.firstElementChild.firstElementChild.classList[0]!=='normalop' || optionsadd.firstElementChild.firstElementChild.lastElementChild.classList[0]==='stockval'){
+        optionsadd.firstElementChild.firstElementChild.lastElementChild.remove()
+        optionsadd.firstElementChild.firstElementChild.lastElementChild.remove()
+        }
+        document.getElementById("checkoutitems").appendChild(document.createDocumentFragment().appendChild(optionsadd.firstChild)); //adds item to checkoutitems element
+        calccost();
+        document.getElementById("checkoutitems").addEventListener('input', function (e) {
+          e.target.parentElement.nextSibling.innerText = '$' + (e.target.parentElement.nextSibling.getAttribute('data-cost') * e.target.value).toFixed(2)
+          calccost();
+        });
+
+        currentpurch +=1
+        }else{
+          let amountvalueofitem = document.getElementById("checkoutitems").children[Array.from(document.getElementById("checkoutitems").querySelectorAll('.options2 > :first-child > :first-child')).map(item => item.innerText).indexOf(choiceitem)].firstElementChild.nextSibling.lastElementChild.value;
+          let itemtobecompiled = document.getElementById("checkoutitems").children[Array.from(document.getElementById("checkoutitems").querySelectorAll('.options2 > :first-child > :first-child')).map(item => item.innerText).indexOf(choiceitem)].firstElementChild.nextSibling.lastElementChild
+          itemtobecompiled.value  = Number(amountvalueofitem)+1
+          restrictamount(document.getElementById("checkoutitems").children[Array.from(document.getElementById("checkoutitems").querySelectorAll('.options2 > :first-child > :first-child')).map(item => item.innerText).indexOf(choiceitem)].firstElementChild.nextSibling.lastElementChild,"")
+          itemtobecompiled.parentElement.nextSibling.innerText = '$' + (itemtobecompiled.parentElement.nextSibling.getAttribute('data-cost') * itemtobecompiled.value).toFixed(2)
+          calccost()
+        }
+      }
+      function title(str) {
+  return str.replace(/\w\S*/g, text => text.charAt(0).toUpperCase() + text.substring(1).toLowerCase());
+  }
+
+        function adddamoney(){
+                    document.getElementById("confokay").disabled = false;
+
+          document.getElementById('yn').style.transform = "scale(1)"
+          document.getElementById('yn').style.maskSize = "100% 100%"
+
+          document.getElementById('yn').style.backdropFilter = "blur(5px) brightness(.8)"
+          document.getElementById('confmoney').innerHTML = document.getElementById('secretinputdisplay').innerHTML
+
+        }
+        function exitconf(){
+          document.getElementById('yn').style.transform = "scale(0)"
+          document.getElementById('yn').style.backdropFilter = "blur(0px) brightness(1)"
+          document.getElementById('yn').style.maskSize = "1% 1%"
+
+        }
+        function transmoney(){
+          document.getElementById("confokay").disabled = true;
+          let time = new Date()
+          let moneycost =(parseFloat(document.getElementById('secretinputdisplay').innerHTML)+parseFloat(document.getElementById('balence').getAttribute('data-bal')))
+          users[valuething].money = moneycost;
+          document.getElementById('balence').innerText = 'Balance: $'+Math.abs(moneycost.toFixed(2))
+          document.getElementById('balence').setAttribute('data-bal',moneycost) 
+          google.script.run.addmoney(valuething,parseFloat(document.getElementById('secretinputdisplay').innerHTML));
+          google.script.run.write([{'item' : 'Transferred $',amount:String(parseFloat(document.getElementById('secretinputdisplay').innerHTML)),cost:0,'name':valuething,'cashier':cashierinfo[0],'date':(new Date).toISOString().slice(0, 10),'time':`${time.getHours()}:${time.getMinutes()}:${time.getSeconds()}`}]);
+          calccost()
+        }
+      function inputwrong(){
+        document.getElementById('custbox').classList.add('wrong')
+          input2.classList.add('wrong')
+          document.getElementById('userinfo').innerHTML = '';      
+          document.getElementById('userinfo').style.width = '0'           
+            document.getElementById('userinfo').style.opacity = '0'           
+
+          document.getElementById('custbox').innerHTML = '';
+          datalist.style.maxHeight = "0px";
+          document.getElementById("searchcont").style.pointerEvents = 'none';
+          input.disabled =true
+          document.getElementById('quickitemdiv').disabled = true;
+
+          Array.from(document.getElementsByClassName('quickitem')).forEach(el => {el.disabled = true;})
+
+                    input.value =''
+
+                    document.getElementById('moneyinput').value =''
+
+          document.getElementById('moneyinput').disabled =true
+          document.getElementById('secretinputdisplay').innerText =''
+          document.getElementById("additem").disabled = true;
+            document.getElementById('addmoney').disabled =true
+            document.getElementById('userinfo').classList.remove('flip');
+
+
+      }
+      function checkfunds(){ //assigns low funds label to items in search list that cannot be purchased (?)
+                for (let i = 0; i < options.length; i++) {
+                if (((Number.parseFloat(users[valuething].money)-totalcost)<Number.parseFloat(inventory[1][i]))){
+                  options[i].classList.add("wrong")
+                  options[i].firstElementChild.firstElementChild.nextSibling.style.opacity = 1;
+                }else{
+                  options[i].classList.remove("wrong")
+                  options[i].firstElementChild.firstElementChild.nextSibling.style.opacity = 0;
+                }
+      }}
+      function inputright(){
+                  document.getElementById('custbox').classList.remove('wrong')
+          input2.classList.remove('wrong')
+          document.getElementById("searchcont").style.pointerEvents = 'auto';
+          input.disabled =false;
+          document.getElementById('quickitemdiv').disabled = false;
+
+          Array.from(document.getElementsByClassName('quickitem')).forEach(el => {el.disabled = false;})
+
+          document.getElementById('moneyinput').disabled =false
+
+          //   document.getElementById('addmoney').disabled =false
+          // document.getElementById("additem").disabled = false;
+
+          document.getElementById('userinfo').style.width = '350px'           
+          document.getElementById('userinfo').style.opacity = '1'    
+          document.getElementById('userinfo').classList.add('flip');
+          document.getElementById('userinfo').style.backdropFilter = 'hue-rotate(0deg)'
+          if (users[valuething].level == 'Admin'){
+            document.getElementById('userinfo').style.backdropFilter = 'hue-rotate(70deg)' //Changes color of Owais
+          }
+          if (users[valuething].id == 36){
+            document.getElementById('userinfo').style.backdropFilter = 'hue-rotate(130deg)' //Changes color of ???
+          }
+
+
+              document.getElementById('userinfo').innerHTML = `              
+              <div id='usernametext'>
+                <span class="changer">${valuething}</span><br>
+                <span class="changer" style="color:#03c7fd; font-weight:normal;font-size:15px"> Level: ${users[valuething].level}</span> 
+                <span class="text" style='font-size:15px'> ID #${users[valuething].id}</span> 
+              </div>
+
+              <div style="    display: flex;padding: 5px;background: #00000080;border-radius: 0 0 5px 5px;transition: all .3s;text-align: center;justify-content: space-evenly;">
+              <span class="changer" style="color:#f5fd03 " id='balence' data-bal='${users[valuething].money}'> Balance: $${
+                (Math.abs(users[valuething].money)-(Math.abs(users[valuething].money)%1)).toString()}.${
+                ((Math.abs(users[valuething].money)%1).toString().substring(2,4)+'00').substring(0,2)}
+              </span></div>
+
+              <p class="changer">Cart</p> 
+              <div id="checkoutitems"></div>
+              <button  id="checkoutbutton" onclick="checkout();" disabled>Checkout - Total: $0.00</button>
+              `;
+
+            checkfunds();
+      }
+      function keyupdatesearch(){
+        itemsearch()
+
+        input2.value = title(input2.value)
+        valuething = keys.filter(a => a.toLowerCase().substring(0,input2.value.toLowerCase().length).includes(input2.value.toLowerCase()))[0] 
+          document.getElementById('custbox').innerHTML = valuething
+          if (valuething == undefined){
+          inputwrong();
+
+          }else{
+          if(input2.value == ''){
+              inputwrong();
+          } else{
+              inputright();
+            }
+          }
+
+        }
+
+        function setsearch(val){
+          input.value = options[val].getAttribute("data-value")
+          itemsearch();
+      }
+      function itemsearch(){
+        let count = 0
+        for (let i = 0; i < options.length; i++) {
+            if (options[i].getAttribute("data-value").toLowerCase().includes(input.value.toLowerCase()))
+            {options[i].classList.remove("hide")
+            count +=1
+            }
+            else{
+              options[i].classList.add("hide")
+            }
+          }
+          if (count==0){
+            document.getElementById('additem').disabled = true
+
+            document.getElementById('additem').classList.add("wrong")
+          }else{
+            document.getElementById('additem').disabled = false
+
+            document.getElementById('additem').classList.remove("wrong")
+            if (input.value == ''){
+             document.getElementById('additem').disabled = true
+
+
+            }
+          }
+        }
+      function addoptions(val){
+        input.placeholder = 'Enter item name';
+        input2.disabled = false;
+        inventory = val;
+          for (let i = 0; i < val[0].length; i++) {
+            let stockvalif = (val[2][i] !== '') ? `<span class='stockicon'><svg  x="0px" y="0px" fill="#a4932e" viewBox="0 0 48 48"><path d="M 20.5 4 C 18.203405 4 16.305701 5.7666235 16.050781 8 L 12.5 8 C 10.032499 8 8 10.032499 8 12.5 L 8 39.5 C 8 41.967501 10.032499 44 12.5 44 L 35.5 44 C 37.967501 44 40 41.967501 40 39.5 L 40 12.5 C 40 10.032499 37.967501 8 35.5 8 L 31.949219 8 C 31.694299 5.7666235 29.796595 4 27.5 4 L 20.5 4 z M 20.5 7 L 27.5 7 C 28.346499 7 29 7.6535009 29 8.5 C 29 9.3464991 28.346499 10 27.5 10 L 20.5 10 C 19.653501 10 19 9.3464991 19 8.5 C 19 7.6535009 19.653501 7 20.5 7 z M 12.5 11 L 16.769531 11 C 17.581237 12.2019 18.954719 13 20.5 13 L 27.5 13 C 29.045281 13 30.418763 12.2019 31.230469 11 L 35.5 11 C 36.346499 11 37 11.653501 37 12.5 L 37 39.5 C 37 40.346499 36.346499 41 35.5 41 L 12.5 41 C 11.653501 41 11 40.346499 11 39.5 L 11 12.5 C 11 11.653501 11.653501 11 12.5 11 z M 16.5 20 A 1.5 1.5 0 0 0 16.5 23 A 1.5 1.5 0 0 0 16.5 20 z M 22.5 20 A 1.50015 1.50015 0 1 0 22.5 23 L 31.5 23 A 1.50015 1.50015 0 1 0 31.5 20 L 22.5 20 z M 16.5 26 A 1.5 1.5 0 0 0 16.5 29 A 1.5 1.5 0 0 0 16.5 26 z M 22.5 26 A 1.50015 1.50015 0 1 0 22.5 29 L 31.5 29 A 1.50015 1.50015 0 1 0 31.5 26 L 22.5 26 z M 16.5 32 A 1.5 1.5 0 0 0 16.5 35 A 1.5 1.5 0 0 0 16.5 32 z M 22.5 32 A 1.50015 1.50015 0 1 0 22.5 35 L 31.5 35 A 1.50015 1.50015 0 1 0 31.5 32 L 22.5 32 z"></path></svg></span><span class='stockval'>${val[2][i]}</span>`: ''
+            let stockout = (val[2][i] < 1 && val[2][i] !== '') ? 'filter: grayscale(1);background: #28282878;' : ''
+            datalist.innerHTML += `<div class="options" data-value='${val[0][i]}' onclick='${"setsearch("+String(i)+")"};' style="${stockout}"><div class="optionscont">
+            <span class="normalop">${val[0][i]}</span><span class="wrong" style="opacity:0"> - Low Funds</span>
+            ${stockvalif}
+            </div><span class="normalop" data-cost="${val[1][i]}">$${val[1][i].toFixed(2)}</span></div>`;
+          }
+        }
+      function usersload(val){  
+        users = val[0];
+        keys = Object.keys(val[0]);
+        addoptions(val[1]);
+        reloadfinish();
+       }
+    
+    </script>
+
+  </body>
+</html>
